@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Секретное сообщение</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+  }
+  #terminal {
+    width: 88%;
+    max-width: 380px;
+    transition: opacity 0.4s ease;
+  }
+  .sys { color: #d9534f; font-size: 13px; margin-bottom: 6px; }
+  .stat { color: #ccc; font-size: 13px; margin-bottom: 24px; }
+  .ready { color: #5cb85c; font-weight: bold; }
+  .prompt { color: #eee; font-size: 14px; margin-bottom: 20px; font-style: italic; }
+  .btn {
+    background: #8b0023;
+    color: #fff;
+    border: 1px solid #ff2a5f;
+    padding: 14px 20px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 0 15px rgba(255, 42, 95, 0.35);
+  }
+  .btn:active { transform: scale(0.96); background: #600018; }
+  .hint { color: #777; font-size: 12px; margin-top: 16px; }
+
+  #heart-box {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    transform: scale(0.88);
+  }
+  .row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: 1.5px 0;
+    white-space: nowrap;
+  }
+  .word {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 9.5px;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+</style>
+</head>
+<body onclick="startHeart()">
+
+<div id="terminal">
+  <div class="sys" id="line1"></div>
+  <div class="stat" id="line2" style="opacity:0">[status] <span class="ready">READY</span></div>
+  <div class="prompt" id="line3" style="opacity:0">&gt; Секретное сообщение для тебя, открой его</div>
+  <div id="btn-wrap" style="opacity:0">
+    <button class="btn">🔒 СЕКРЕТНОЕ СООБЩЕНИЕ</button>
+    <div class="hint">(или просто нажми в любом месте)</div>
+  </div>
+</div>
+
+<div id="heart-box"></div>
+
+<script>
+  const text = "[system] Initializing heart.PROTOCOL_v2.0...";
+  let idx = 0;
+  function typeWriter() {
+    if (idx < text.length) {
+      document.getElementById("line1").textContent += text.charAt(idx);
+      idx++;
+      setTimeout(typeWriter, 40);
+    } else {
+      setTimeout(() => document.getElementById("line2").style.opacity = 1, 200);
+      setTimeout(() => document.getElementById("line3").style.opacity = 1, 500);
+      setTimeout(() => document.getElementById("btn-wrap").style.opacity = 1, 800);
+    }
+  }
+  typeWriter();
+
+  const heartRows = [
+    ["Ich liebe dich", "Ti amo", "       ", "Σ' αγαπώ", "Te amo"],
+    ["愛してる", "Aku cinta kamu", "   ", "Anh yêu em", "Ik hou van jou", "사랑해"],
+    ["ฉันรักเธอ", "Te amo", "Je t'aime", "사랑해", "Seni seviyorum", "Ti amo", "사랑해"],
+    ["Jag älskar dig", "मैं तुमसे प्यार करता हूँ", "我爱你", "Ich liebe dich", "Я тебе кохаю", "ฉันรักเธอ", "사랑해"],
+    ["मैं तुमसे प्यार करता हूँ", "Eu te amo", "我爱你", "ฉันรักเธอ", "Te amo", "Ik hou van jou", "Seni seviyorum", "我爱你"],
+    ["Я тебя люблю", "Eu te amo", "Te amo", "I love you", "Я тебя люблю", "Aku cinta kamu", "Seni seviyorum"],
+    ["ฉันรักเธอ", "Jag älskar dig", "Ich liebe dich", "Σ' αγαπώ", "Ik hou van jou", "Σ' αγαπώ", "I love you", "Eu te amo"],
+    ["मैं तुमसे प्यार करता हूँ", "사랑해", "Я тебе кохаю", "Kocham cię", "Ich liebe dich", "我爱你", "Anh yêu em", "Ich liebe dich"],
+    ["Я тебе кохаю", "Я тебя люблю", "Je t'aime", "사랑해", "Σ' αγαπώ", "Ik hou van jou", "Jag älskar dig"],
+    ["Je t'aime", "Te amo", "Σ' αγαπώ", "愛してる", "사랑해", "Ik hou van jou", "ฉันรักเธอ", "Aku cinta kamu", "我爱你"],
+    ["Σ' αγαπώ", "Jag älskar dig", "I love you", "Je t'aime", "Kocham cię", "Te amo", "Eu te amo", "ฉันรักเธอ"],
+    ["Seni seviyorum", "ฉันรักเธอ", "I love you", "Aku cinta kamu", "사랑해", "Je t'aime", "Ti amo", "ฉันรักเธอ"],
+    ["사랑해", "Aku cinta kamu", "Te amo", "Ti amo", "Σ' αγαπώ", "Eu te amo", "Seni seviyorum"],
+    ["사랑해", "Ti amo", "Ich liebe dich", "ฉันรักเธอ", "Σ' αγαπώ", "愛してる", "Kocham cię"],
+    ["Я тебе кохаю", "Te amo", "사랑해", "Ti amo", "I love you", "Eu te amo"],
+    ["Ti amo", "我爱你", "Σ' αγαπώ", "Ich liebe dich", "Anh yêu em"],
+    ["Kocham cię", "Ich liebe dich", "愛してる", "Te amo"],
+    ["Ik hou van jou", "Ti amo", "Anh yêu em"],
+    ["Ti amo", "愛してる", "Anh yêu em"],
+    ["Ich liebe dich", "Ti amo"],
+    ["Ti amo", "Je t'aime"],
+    ["사랑해"],
+    ["사랑해"]
+  ];
+
+  const colors = ["#ff2a55", "#ff5c7c", "#c9184a", "#a4133c", "#ff758f", "#800f2f"];
+  let started = false;
+
+  function startHeart() {
+    if (started || document.getElementById("btn-wrap").style.opacity == 0) return;
+    started = true;
+    const term = document.getElementById("terminal");
+    term.style.opacity = 0;
+    setTimeout(() => {
+      term.style.display = "none";
+      const box = document.getElementById("heart-box");
+      box.style.display = "flex";
+      buildHeart(box);
+    }, 400);
+  }
+
+  function buildHeart(box) {
+    let delayCount = 0;
+    heartRows.forEach((rowWords, rIdx) => {
+      const rowDiv = document.createElement("div");
+      rowDiv.className = "row";
+      rowWords.forEach((w, wIdx) => {
+        const span = document.createElement("span");
+        span.className = "word";
+        span.textContent = w;
+        if (w.trim() !== "") {
+          span.style.color = colors[(rIdx + wIdx) % colors.length];
+          span.style.fontWeight = (rIdx + wIdx) % 3 === 0 ? "bold" : "normal";
+          span.style.opacity = "0";
+          const targetOpacity = ((rIdx + wIdx) % 4 === 0) ? "0.4" : "1";
+          const currentDelay = delayCount * 28;
+          delayCount++;
+          setTimeout(() => { span.style.opacity = targetOpacity; }, currentDelay);
+        }
+        rowDiv.appendChild(span);
+      });
+      box.appendChild(rowDiv);
+    });
+  }
+</script>
+</body>
+</html>
